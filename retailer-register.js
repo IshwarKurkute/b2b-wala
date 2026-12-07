@@ -1,55 +1,68 @@
-const form = document.getElementById("registerForm");
-
-form.addEventListener("submit", async (e) => {
-
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const shopName = document.getElementById("shopName").value;
-    const ownerName = document.getElementById("ownerName").value;
-    const mobile = document.getElementById("mobile").value;
-    const password = document.getElementById("password").value;
-    const address = document.getElementById("address").value;
+    const btn = document.getElementById('registerBtn');
+    const btnText = btn.querySelector('.btn-text');
+    const btnLoading = btn.querySelector('.btn-loading');
+
+    const shopName = document.getElementById('shopName').value.trim();
+    const ownerName = document.getElementById('ownerName').value.trim();
+    const mobile = document.getElementById('mobile').value.trim();
+    const password = document.getElementById('password').value;
+    const address = document.getElementById('address').value.trim();
+
+    if (password.length < 6) {
+        showToast('Password must be at least 6 characters', 'error');
+        return;
+    }
+
+    btn.disabled = true;
+    btnText.style.display = 'none';
+    btnLoading.style.display = 'inline-flex';
 
     try {
-
-        const response = await fetch("https://b2b-wala.onrender.com/api/retailers/register", {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                shopName,
-                ownerName,
-                mobile,
-                password,
-                address
-            })
-
+        const response = await fetch('https://b2b-wala.onrender.com/api/retailers/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ shopName, ownerName, mobile, password, address })
         });
 
         const data = await response.json();
 
         if (data.success) {
-
-            alert("Registration Successful");
-
-            window.location.href = "retailer-login.html";
-
+            showToast('Registration successful! Redirecting to login...', 'success');
+            setTimeout(() => window.location.href = 'retailer-login.html', 1500);
         } else {
-
-            alert(data.message);
-
+            showToast(data.message || 'Registration failed', 'error');
         }
-
     } catch (error) {
-
-        console.log(error);
-
-        alert("Server Error");
-
+        console.error('REGISTER ERROR:', error);
+        showToast('Server error. Please try again.', 'error');
+    } finally {
+        btn.disabled = false;
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
     }
-
 });
+
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer') || createToastContainer();
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    const icons = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle' };
+    toast.innerHTML = `<i class="fa ${icons[type]}"></i> ${message}`;
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+}
+
+function createToastContainer() {
+    const container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+    return container;
+}

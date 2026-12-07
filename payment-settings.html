@@ -1,79 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Payment Settings</title>
-
-<link rel="stylesheet" href="payment-settings.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Settings - B2B Wala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-
 <body>
+    <div class="sidebar-layout" data-role="wholesaler">
+        <aside class="sidebar" id="sidebar"></aside>
 
-<div class="container">
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Payment Settings</h1>
+                </div>
+            </header>
 
-    <div class="card">
+            <div class="content">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <div>
+                            <h3>Payment Settings</h3>
+                            <p class="text-sm">Add your UPI ID and QR Code for receiving retailer payments.</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="paymentForm">
+                            <div class="form-group">
+                                <label class="form-label" for="upiId">UPI ID</label>
+                                <input type="text" id="upiId" class="form-input" placeholder="Enter Your UPI ID">
+                            </div>
 
-        <h1>
-            Payment Settings
-        </h1>
+                            <div class="form-group">
+                                <label class="form-label" for="qrCode">Upload QR Code</label>
+                                <input type="file" id="qrCode" class="form-input" accept="image/*">
+                            </div>
 
-        <p class="subtitle">
-            Add your UPI ID and QR Code for receiving retailer payments.
-        </p>
+                            <div class="qr-preview">
+                                <img id="previewImage" src="" alt="QR Preview">
+                            </div>
 
-        <form id="paymentForm">
-
-            <label>
-                UPI ID
-            </label>
-
-            <input
-                type="text"
-                id="upiId"
-                placeholder="Enter Your UPI ID">
-
-            <label>
-                Upload QR Code
-            </label>
-
-            <input
-                type="file"
-                id="qrCode"
-                accept="image/*">
-
-            <div class="preview">
-
-                <img
-                    id="previewImage"
-                    src=""
-                    alt="QR Preview">
-
+                            <button type="submit" class="btn btn-primary w-full" style="margin-top: 20px;">
+                                <i class="fas fa-save"></i>
+                                Save Payment Details
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
-
-            <button type="submit">
-
-                <i class="fas fa-save"></i>
-
-                Save Payment Details
-
-            </button>
-
-        </form>
-
+        </main>
     </div>
 
-</div>
-
-<script src="payment-settings.js"></script>
-
+    <script src="sidebar.js"></script>
+    <script src="payment-settings.js"></script>
 </body>
-
 </html>

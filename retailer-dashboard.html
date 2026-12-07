@@ -1,411 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Retailer Dashboard</title>
-
-
-<link rel="stylesheet" href="retailer dashboard.css">
-
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retailer Dashboard - B2B Wala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-
-
 <body>
-
-
-
-<div class="main">
-
-
-<input type="checkbox" id="check">
-
-
-
-<!-- TOP NAVBAR -->
-
-<div class="topbar">
-
-
-<div class="top-logo">
-
-B2B Wala
-
-</div>
-
-
-
-<div class="search-box">
-
-
-<input 
-type="text"
-placeholder="Search Product">
-
-
-
-<button>
-
-<i class="fas fa-search"></i>
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-<!-- MENU BUTTON -->
-
-<div class="btnOne">
-
-<label for="check">
-
-<i class="fas fa-bars"></i>
-
-</label>
-
-</div>
-
-
-
-
-
-
-<!-- SIDEBAR -->
-
-<div class="sidebar">
-
-
-
-<div class="logo">
-
-<a href="#">
-B2B Wala
-</a>
-
-</div>
-
-
-
-
-<div class="btnTwo">
-
-<label for="check">
-
-<i class="fas fa-times"></i>
-
-</label>
-
-
-</div>
-
-
-
-
-
-
-<div class="menu">
-
-
-<ul>
-
-
-<li>
-
-<i class="fas fa-home"></i>
-
-<a href="retailer-dashboard.html">
-Dashboard
-</a>
-
-</li>
-
-
-
-<li>
-
-<i class="fas fa-cart-plus"></i>
-
-<a href="retailer-wholesalers.html">
-My Requirements
-</a>
-
-</li>
-
-
-
-<li>
-
-<i class="fas fa-file-invoice"></i>
-
-<a href="retailer-orders.html">
-My Orders
-</a>
-
-</li>
-
-
-
-
-<li>
-
-<i class="fas fa-truck"></i>
-
-<a href="#">
-Track Order
-</a>
-
-</li>
-
-
-
-
-<li>
-
-<i class="fas fa-user"></i>
-
-<a href="#">
-Profile
-</a>
-
-</li>
-
-
-
-
-<li>
-
-<i class="fas fa-star"></i>
-
-<a href="#">
-Reviews
-</a>
-
-</li>
-
-
-
-
-<li>
-
-<i class="fas fa-cog"></i>
-
-<a href="#">
-Settings
-</a>
-
-</li>
-
-
-
-
-<li>
-
-<i class="fas fa-sign-out-alt"></i>
-
-<a href="index.html">
-Logout
-</a>
-
-</li>
-
-
-</ul>
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-
-<!-- DASHBOARD CONTENT -->
-
-
-<div class="dashboard-content">
-
-
-
-<h1>
-Welcome Retailer 
-</h1>
-
-
-
-
-<div class="dashboard-cards">
-
-
-
-<div class="card">
-
-<h3>Total Orders</h3>
-
-<p>25</p>
-
-</div>
-
-
-
-
-<div class="card">
-
-<h3>Pending Orders</h3>
-
-<p>5</p>
-
-</div>
-
-
-
-
-
-<div class="card">
-
-<h3>Delivered</h3>
-
-<p>18</p>
-
-</div>
-
-
-
-
-
-<div class="card">
-
-<h3>Total Spend</h3>
-
-<p>₹45,000</p>
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-<div class="recent-orders">
-
-
-<h2>
-Recent Orders
-</h2>
-
-
-
-<table>
-
-
-<tr>
-
-<th>
-Product
-</th>
-
-
-<th>
-Quantity
-</th>
-
-
-<th>
-Status
-</th>
-
-
-</tr>
-
-
-
-<tr>
-
-<td>
-Frooti 600 ML
-</td>
-
-
-<td>
-150
-</td>
-
-
-<td>
-Delivered
-</td>
-
-
-</tr>
-
-
-
-
-<tr>
-
-<td>
-Sprite 2 L
-</td>
-
-
-<td>
-7
-</td>
-
-
-<td>
-Out For Delivery
-</td>
-
-
-</tr>
-
-
-
-</table>
-
-
-
-</div>
-
-
-
-
-</div>
-
-
-
-
-
-</div>
-
-
-
+    <div class="sidebar-layout" data-role="retailer">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <i class="fa fa-search"></i>
+                        <input type="text" placeholder="Search products, orders...">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="page-header">
+                    <h1>Welcome back, <span id="welcomeName">Retailer</span>!</h1>
+                    <p>Track your orders and discover new products.</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon blue"><i class="fa fa-shopping-cart"></i></div>
+                        </div>
+                        <div class="stat-value" id="totalOrders">0</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon orange"><i class="fa fa-clock"></i></div>
+                        </div>
+                        <div class="stat-value" id="pendingOrders">0</div>
+                        <div class="stat-label">Pending Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon green"><i class="fa fa-check-circle"></i></div>
+                        </div>
+                        <div class="stat-value" id="deliveredOrders">0</div>
+                        <div class="stat-label">Delivered</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon purple"><i class="fa fa-rupee-sign"></i></div>
+                        </div>
+                        <div class="stat-value" id="totalSpend">₹0</div>
+                        <div class="stat-label">Total Spend</div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Orders</h3>
+                        <a href="retailer-orders.html" class="btn btn-ghost btn-sm">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Wholesaler</th>
+                                        <th>Products</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersTable">
+                                    <tr>
+                                        <td colspan="6">
+                                            <div class="loading-state">
+                                                <span class="spinner"></span>
+                                                Loading orders...
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="sidebar.js"></script>
+    <script src="retailer-dashboard.js"></script>
 </body>
-
-
 </html>

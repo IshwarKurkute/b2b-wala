@@ -1,82 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>My Orders</title>
-
-<style>
-
-body{
-margin:0;
-padding:30px;
-background:#f5f5f5;
-font-family:Arial;
-}
-
-h1{
-text-align:center;
-margin-bottom:30px;
-}
-
-table{
-width:100%;
-border-collapse:collapse;
-background:#fff;
-}
-
-th{
-background:#007bff;
-color:#fff;
-padding:15px;
-}
-
-td{
-padding:15px;
-text-align:center;
-border-bottom:1px solid #ddd;
-}
-
-tr:hover{
-background:#f2f2f2;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - B2B Wala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-
 <body>
+    <div class="sidebar-layout" data-role="retailer">
+        <aside class="sidebar" id="sidebar"></aside>
 
-<h1>My Orders</h1>
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">My Orders</h1>
+                </div>
+            </header>
 
-<table>
+            <div class="content">
+                <div class="page-header">
+                    <h1>My Orders</h1>
+                    <p>Track order totals, statuses, and delivery OTPs.</p>
+                </div>
 
-<thead>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Quantity</th>
+                                        <th>Price</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Delivery OTP</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orderTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
 
-<tr>
-
-<th>Product</th>
-<th>Quantity</th>
-<th>Price</th>
-<th>Total</th>
-<th>Status</th>
-<th>Delivery OTP</th>
-
-</tr>
-
-</thead>
-
-<tbody id="orderTable">
-
-</tbody>
-
-</table>
-
-<script src="retailer-orders.js"></script>
-
+    <script src="sidebar.js"></script>
+    <script src="retailer-orders.js"></script>
 </body>
-
 </html>

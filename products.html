@@ -1,158 +1,178 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>B2B Wala - Products</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
     <link rel="stylesheet" href="products.css">
-
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 
 <body>
+    <div class="sidebar-layout" data-role="wholesaler">
+        <aside class="sidebar" id="sidebar"></aside>
 
-    <div class="container">
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Products</h1>
+                </div>
+                <div class="topbar-right">
+                    <button id="addProductBtn" type="button" class="btn btn-primary">
+                        <i class="fa fa-plus"></i>
+                        <span>Add Product</span>
+                    </button>
+                </div>
+            </header>
 
-        <div class="top-bar">
+            <div class="content">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Products</h1>
+                        <p>Manage your product catalog</p>
+                    </div>
 
-            <h1>Products</h1>
+                    <div class="card">
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Brand</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productTable">
+                                    <tr>
+                                        <td colspan="6">
+                                            <div class="loading-state">
+                                                <span class="spinner"></span>
+                                                Loading products...
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
 
-            <button id="addProductBtn" type="button">
-                <i class="fa fa-plus"></i>
-                Add Product
-            </button>
-
-        </div>
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Image</th>
-                    <th>Product</th>
-                    <th>Category</th>
-                    <th>Brand</th>
-                    <th>Price</th>
-                    <th>Stock</th>
-                </tr>
-            </thead>
-
-            <tbody id="productTable">
-
-                <tr>
-                    <td colspan="6" style="text-align:center;">
-                        Loading products...
-                    </td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-        <!-- ADD PRODUCT MODAL -->
-
-        <div id="productModal" class="modal">
-
-            <div class="modal-content">
-
-                <span class="close">&times;</span>
-
+    <!-- ADD PRODUCT MODAL -->
+    <div id="productModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
                 <h2>Add New Product</h2>
-
-                <form id="productForm">
+                <button type="button" class="modal-close" id="closeModal" aria-label="Close">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="image">Product Image <span class="required">(optional)</span></label>
+                        <input
+                            type="file"
+                            id="image"
+                            name="image"
+                            accept="image/*"
+                        >
+                        <div class="file-preview" id="imagePreview">
+                            <img id="previewImg" src="" alt="Preview">
+                        </div>
+                    </div>
 
                     <div class="form-group">
-
-                        <label for="productName">Product Name</label>
-
+                        <label for="productName">Product Name <span class="required">*</span></label>
                         <input
                             type="text"
                             id="productName"
                             name="productName"
-                            placeholder="Enter Product Name"
+                            placeholder="Enter product name"
                             required
                         >
-
                     </div>
 
                     <div class="form-group">
-
-                        <label for="category">Category</label>
-
+                        <label for="category">Category <span class="required">*</span></label>
                         <input
                             type="text"
                             id="category"
                             name="category"
-                            placeholder="Enter Category"
+                            placeholder="Enter category (e.g., Electronics, Groceries)"
                             required
                         >
-
                     </div>
 
                     <div class="form-group">
-
                         <label for="brand">Brand</label>
-
                         <input
                             type="text"
                             id="brand"
                             name="brand"
-                            placeholder="Enter Brand"
-                            required
+                            placeholder="Enter brand (optional)"
                         >
-
                     </div>
 
-                    <div class="form-group">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label for="price">Price (₹) <span class="required">*</span></label>
+                            <input
+                                type="number"
+                                id="price"
+                                name="price"
+                                placeholder="0.00"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+                        </div>
 
-                        <label for="price">Price</label>
-
-                        <input
-                            type="number"
-                            id="price"
-                            name="price"
-                            placeholder="Enter Price"
-                            min="0"
-                            step="0.01"
-                            required
-                        >
-
+                        <div class="form-group">
+                            <label for="stock">Stock <span class="required">*</span></label>
+                            <input
+                                type="number"
+                                id="stock"
+                                name="stock"
+                                placeholder="0"
+                                min="0"
+                                step="1"
+                                required
+                            >
+                        </div>
                     </div>
-
-                    <div class="form-group">
-
-                        <label for="stock">Stock</label>
-
-                        <input
-                            type="number"
-                            id="stock"
-                            name="stock"
-                            placeholder="Enter Stock"
-                            min="0"
-                            step="1"
-                            required
-                        >
-
-                    </div>
-
-                    <button type="submit" class="saveBtn">
-                        Save Product
-                    </button>
-
                 </form>
-
             </div>
-
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                <button type="submit" form="productForm" class="btn-primary" id="saveBtn">
+                    <span class="btn-text">Save Product</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="spinner" style="width: 16px; height: 16px; border-width: 2px;"></span>
+                        Saving...
+                    </span>
+                </button>
+            </div>
         </div>
-
     </div>
 
-    <script src="products.js"></script>
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
 
+    <script src="sidebar.js"></script>
+    <script src="products.js"></script>
 </body>
 </html>

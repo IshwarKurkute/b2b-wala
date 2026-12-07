@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const Product = require("../models/products");
 
 // =================================
-// ADD PRODUCT WITHOUT IMAGE
+// ADD PRODUCT WITH IMAGE
 // =================================
 
 const addProduct = async (req, res) => {
@@ -36,6 +36,9 @@ const addProduct = async (req, res) => {
             });
         }
 
+        const imageFile = req.files?.find(f => f.fieldname === "image");
+        const image = imageFile ? imageFile.filename : "";
+
         const product = await Product.create({
             wholesalerId,
             productName,
@@ -45,7 +48,7 @@ const addProduct = async (req, res) => {
             stock: Number(stock),
             unit: unit || "Piece",
             description: description || "",
-            image: ""
+            image
         });
 
         console.log("PRODUCT CREATED:", product._id);

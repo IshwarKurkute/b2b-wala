@@ -1,287 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Wholesaler Dashboard</title>
-
-<link rel="stylesheet" href="wholesaler dashboard.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wholesaler Dashboard - B2B Wala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-
-
 <body>
-
-
-<div class="main">
-
-
-<input type="checkbox" id="check">
-
-
-<div class="btnOne">
-<label for="check">
-<i class="fas fa-bars"></i>
-</label>
-</div>
-
-
-
-<div class="sidebar">
-
-
-<div class="logo">
-<a href="#">B2B Wala</a>
-</div>
-
-
-<div class="btnTwo">
-<label for="check">
-<i class="fas fa-times"></i>
-</label>
-</div>
-
-
-
-<div class="menu">
-
-<ul>
-
-
-<li>
-<i class="fas fa-home"></i>
-<a href="wholesaler-dashboard.html">Dashboard</a>
-</li>
-
-
-<li>
-<i class="fas fa-box"></i>
-<a href="products.html">Products</a>
-</li>
-
-
-<li>
-<i class="fas fa-shopping-cart"></i>
-<a href="orders.html">Orders</a>
-</li>
-
-
-<li>
-<i class="fas fa-warehouse"></i>
-<a href="#">Inventory</a>
-</li>
-
-
-<li>
-<i class="fas fa-store"></i>
-<a href="#">Retailers</a>
-</li>
-
-
-<li>
-<i class="fas fa-truck"></i>
-<a href="drivers.html">Drivers</a>
-</li>
-
-
-<li>
-<i class="fas fa-money-bill-wave"></i>
-<a href="#">Payments</a>
-</li>
-
-
-<li>
-<i class="fas fa-chart-line"></i>
-<a href="#">Reports</a>
-</li>
-
-
-<li>
-<i class="fas fa-cog"></i>
-<a href="#">Settings</a>
-</li>
-
-
-<li>
-<i class="fas fa-sign-out-alt"></i>
-<a href="index.html">Logout</a>
-</li>
-
-
-</ul>
-
-</div>
-
-
-</div>
-
-
-
-
-<!-- Dashboard Content Start -->
-
-
-<div class="dashboard-content">
-
-
-<h1>Welcome Wholesaler </h1>
-
-
-
-<div class="dashboard-cards">
-
-
-<div class="card">
-
-<h3>Total Products</h3>
-<h2>120</h2>
-
-</div>
-
-
-
-<div class="card">
-
-<h3>Total Orders</h3>
-<h2>45</h2>
-
-</div>
-
-
-
-<div class="card">
-
-<h3>Pending Orders</h3>
-<h2>8</h2>
-
-</div>
-
-
-
-<div class="card">
-
-<h3>Today's Sales</h3>
-<h2>₹75,000</h2>
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-<div class="recent-orders">
-
-
-<h2>Recent Orders</h2>
-
-
-<table>
-
-
-<tr>
-
-<th>Retailer</th>
-<th>Product</th>
-<th>Quantity</th>
-<th>Amount</th>
-<th>Status</th>
-
-</tr>
-
-
-
-<tr>
-
-<td>Mahadev Kirana</td>
-<td>Sprite 2 L</td>
-<td>100</td>
-<td>₹4500</td>
-<td>Pending</td>
-
-</tr>
-
-
-
-
-<tr>
-
-<td>Ganesh Store</td>
-<td>Frooti 600 ML</td>
-<td>200</td>
-<td>₹8000</td>
-<td>Delivered</td>
-
-</tr>
-
-
-
-</table>
-
-
-</div>
-
-
-
-
-<div class="recent-orders">
-
-
-<h2>Low Stock Products</h2>
-
-
-<table>
-
-
-<tr>
-
-<th>Product</th>
-<th>Stock</th>
-
-</tr>
-
-
-
-<tr>
-
-<td>Pepsi 2 L</td>
-<td>20</td>
-
-</tr>
-
-
-<tr>
-
-<td>Sprite 2 L</td>
-<td>15</td>
-
-</tr>
-
-
-
-</table>
-
-
-</div>
-
-
-
-</div>
-
-
-
-</div>
-
-
+    <div class="sidebar-layout" data-role="wholesaler">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-box">
+                        <i class="fa fa-search"></i>
+                        <input type="text" placeholder="Search products, orders...">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="content">
+                <div class="page-header">
+                    <h1>Welcome back, <span id="welcomeName">Wholesaler</span>!</h1>
+                    <p>Here's what's happening with your business today.</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon blue"><i class="fa fa-box"></i></div>
+                        </div>
+                        <div class="stat-value" id="totalProducts">0</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon green"><i class="fa fa-shopping-cart"></i></div>
+                        </div>
+                        <div class="stat-value" id="totalOrders">0</div>
+                        <div class="stat-label">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon orange"><i class="fa fa-clock"></i></div>
+                        </div>
+                        <div class="stat-value" id="pendingOrders">0</div>
+                        <div class="stat-label">Pending Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-header">
+                            <div class="stat-icon purple"><i class="fa fa-rupee-sign"></i></div>
+                        </div>
+                        <div class="stat-value" id="todaysSales">₹0</div>
+                        <div class="stat-label">Today's Sales</div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Orders</h3>
+                        <a href="orders.html" class="btn btn-ghost btn-sm">View All</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Retailer</th>
+                                        <th>Products</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrdersTable">
+                                    <tr>
+                                        <td colspan="6">
+                                            <div class="loading-state">
+                                                <span class="spinner"></span>
+                                                Loading orders...
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Products -->
+                <div class="card" style="margin-top: 24px;">
+                    <div class="card-header">
+                        <h3>Low Stock Alerts</h3>
+                        <a href="products.html" class="btn btn-ghost btn-sm">Manage</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrapper">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Category</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lowStockTable">
+                                    <tr>
+                                        <td colspan="4">
+                                            <div class="loading-state">
+                                                <span class="spinner"></span>
+                                                Loading...
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="sidebar.js"></script>
+    <script src="wholesaler-dashboard.js"></script>
 </body>
-
 </html>

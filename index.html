@@ -1,36 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>B2B Wala</title>
-
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-
 <body>
-
-    <div class="container">
-
-        <h1>B2B Wala</h1>
-
-        <p>Welcome to B2B Ordering Platform</p>
-
-        <button onclick="location.href='wholesaler-login.html'">
-            Wholesaler Login
-        </button>
-
-        <button onclick="location.href='retailer-login.html'">
-            Retailer Login
-        </button>
-
-        <button onclick="location.href='driver-login.html'">
-            Driver Login
-        </button>
-
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">B2B Wala</div>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Choose your role to continue</p>
+            </div>
+            <div class="auth-form">
+                <a href="wholesaler-login.html" class="btn btn-primary btn-lg w-full">
+                    <i class="fa fa-store"></i>
+                    Wholesaler Login
+                </a>
+                <a href="retailer-login.html" class="btn btn-secondary btn-lg w-full">
+                    <i class="fa fa-shopping-basket"></i>
+                    Retailer Login
+                </a>
+                <a href="driver-login.html" class="btn btn-ghost btn-lg w-full">
+                    <i class="fa fa-truck"></i>
+                    Driver Login
+                </a>
+            </div>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="wholesaler-register.html">Register as Wholesaler</a></p>
+            </div>
+        </div>
     </div>
-
 </body>
-
 </html>

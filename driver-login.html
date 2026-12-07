@@ -1,51 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Driver Login</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <title>Driver Login - B2B Wala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
-
 <body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">B2B Wala</div>
+                <h1 class="auth-title">Driver Login</h1>
+                <p class="auth-subtitle">Enter your credentials to access your dashboard</p>
+            </div>
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label class="form-label" for="mobile">Mobile Number <span class="required">*</span></label>
+                    <input type="tel" id="mobile" name="mobile" class="form-input" placeholder="Enter mobile number" required autocomplete="tel">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-full" id="loginBtn">
+                    <span class="btn-text">Login</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="spinner spinner-sm"></span> Logging in...
+                    </span>
+                </button>
+            </form>
+        </div>
+    </div>
 
-<div class="container">
-
-    <h1>B2B Wala</h1>
-
-    <h2>Driver Login</h2>
-
-    <form id="loginForm">
-
-        <input
-            type="text"
-            id="mobile"
-            placeholder="Enter Mobile Number"
-            required
-        >
-
-        <input
-            type="password"
-            id="password"
-            placeholder="Enter Password"
-            required
-        >
-
-        <button type="submit">
-            Login
-        </button>
-
-    </form>
-
-</div>
-
-<script src="driver-login.js"></script>
-
+    <script src="driver-login.js"></script>
 </body>
-
 </html>

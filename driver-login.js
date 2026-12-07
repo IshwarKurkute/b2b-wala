@@ -1,63 +1,66 @@
-const form = document.getElementById("loginForm");
-
-form.addEventListener("submit", async (e) => {
-
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const mobile = document.getElementById("mobile").value;
-    const password = document.getElementById("password").value;
+    const btn = document.getElementById('loginBtn');
+    const btnText = btn.querySelector('.btn-text');
+    const btnLoading = btn.querySelector('.btn-loading');
+
+    const mobile = document.getElementById('mobile').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!mobile || !password) {
+        showToast('Please fill all fields', 'error');
+        return;
+    }
+
+    btn.disabled = true;
+    btnText.style.display = 'none';
+    btnLoading.style.display = 'inline-flex';
 
     try {
-
-        const response = await fetch(
-            "https://b2b-wala.onrender.com/api/drivers/login",
-            {
-
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-
-                    mobile,
-                    password
-
-                })
-
-            }
-        );
+        const response = await fetch('https://b2b-wala.onrender.com/api/drivers/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mobile, password })
+        });
 
         const data = await response.json();
 
         if (data.success) {
-
-            alert("Login Successful");
-
-            localStorage.setItem(
-                "driver",
-                JSON.stringify(data.driver)
-            );
-
-            window.location.href = "driver-dashboard.html";
-
+            localStorage.setItem('driver', JSON.stringify(data.driver));
+            showToast('Login successful!', 'success');
+            setTimeout(() => window.location.href = 'driver-dashboard.html', 800);
+        } else {
+            showToast(data.message || 'Login failed', 'error');
         }
-
-        else {
-
-            alert(data.message);
-
-        }
-
+    } catch (error) {
+        console.error('LOGIN ERROR:', error);
+        showToast('Server error. Please try again.', 'error');
+    } finally {
+        btn.disabled = false;
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
     }
-
-    catch (error) {
-
-        console.log(error);
-
-        alert("Server Error");
-
-    }
-
 });
+
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer') || createToastContainer();
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    const icons = { success: 'fa-check-circle', error: 'fa-times-circle', info: 'fa-info-circle' };
+    toast.innerHTML = `<i class="fa ${icons[type]}"></i> ${message}`;
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+}
+
+function createToastContainer() {
+    const container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+    return container;
+}

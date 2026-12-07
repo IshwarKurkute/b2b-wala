@@ -1,27 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wholesalers</title>
-
-    <link rel="stylesheet" href="style.css">
+    <title>Wholesalers - B2B Wala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .catalog-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .catalog-list > div {
+            border: 1px solid var(--border-light) !important;
+            border-radius: var(--radius-lg) !important;
+            padding: 20px !important;
+            margin-bottom: 0 !important;
+            background: var(--bg-secondary) !important;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .catalog-list button {
+            margin-top: auto;
+            width: 100%;
+            padding: 10px 16px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .catalog-list button:hover { background: var(--primary-hover); }
+    </style>
 </head>
-
 <body>
+    <div class="sidebar-layout" data-role="retailer">
+        <aside class="sidebar" id="sidebar"></aside>
 
-<div class="container">
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Wholesalers</h1>
+                </div>
+            </header>
 
-    <h1>B2B Wala</h1>
+            <div class="content">
+                <div class="page-header">
+                    <h1>Available Wholesalers</h1>
+                    <p>Browse wholesalers and view their product catalogs.</p>
+                </div>
 
-    <h2>Available Wholesalers</h2>
+                <div id="wholesalerList" class="catalog-list"></div>
+            </div>
+        </main>
+    </div>
 
-    <div id="wholesalerList"></div>
-
-</div>
-
-<script src="retailer-wholesalers.js"></script>
-
+    <script src="sidebar.js"></script>
+    <script src="retailer-wholesalers.js"></script>
 </body>
 </html>

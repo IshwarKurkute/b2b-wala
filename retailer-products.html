@@ -1,39 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Retailer Products</title>
-
-    <link rel="stylesheet" href="style.css">
-
+    <title>Retailer Products - B2B Wala</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="design.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .catalog-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .catalog-list > div {
+            border: 1px solid var(--border-light) !important;
+            border-radius: var(--radius-lg) !important;
+            padding: 20px !important;
+            margin-bottom: 0 !important;
+            background: var(--bg-secondary) !important;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .retailer-product-img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 8px;
+            border-radius: var(--radius-md);
+            background: var(--bg-tertiary);
+        }
+        .product-image-placeholder {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 8px;
+            border-radius: var(--radius-md);
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        .catalog-list input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+        }
+        .catalog-list button {
+            width: 100%;
+            padding: 10px 16px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .catalog-list button:hover { background: var(--primary-hover); }
+    </style>
 </head>
-
 <body>
+    <div class="sidebar-layout" data-role="retailer">
+        <aside class="sidebar" id="sidebar"></aside>
 
-<div class="container">
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Available Products</h1>
+                </div>
+                <div class="topbar-right">
+                    <a href="retailer-wholesalers.html" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"></i>
+                        <span>Wholesalers</span>
+                    </a>
+                </div>
+            </header>
 
-    <h1>B2B Wala</h1>
+            <div class="content">
+                <div class="page-header">
+                    <h1>Available Products</h1>
+                    <p>Select quantities and place orders directly.</p>
+                </div>
 
-    <h2>Available Products</h2>
-
-    <div id="productList">
-
+                <div id="productList" class="catalog-list"></div>
+            </div>
+        </main>
     </div>
 
-    <br>
-
-    <a href="retailer-wholesalers.html">
-        ← Back To Wholesalers
-    </a>
-
-</div>
-
-<script src="retailer-products.js"></script>
-
+    <script src="sidebar.js"></script>
+    <script src="retailer-products.js"></script>
 </body>
-
 </html>
