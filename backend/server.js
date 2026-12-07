@@ -1,6 +1,11 @@
+
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const path = require("path");
+
+dotenv.config();
+
 const connectDB = require("./config/db");
 
 const wholesalerRoutes = require("./routes/wholesalerRoutes");
@@ -10,40 +15,93 @@ const orderRoutes = require("./routes/orderRoutes");
 const driverRoutes = require("./routes/driverRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
 
-dotenv.config();
-
-// Connect MongoDB
-connectDB();
-
 const app = express();
-// Middleware
+
+// =================================
+// MIDDLEWARE
+// =================================
+
 app.use(cors());
+
 app.use(express.json());
 
-// Upload Folder
-app.use("/uploads", express.static("backend/uploads"));
+app.use(express.urlencoded({
+    extended: true
+}));
 
-// Routes
+// =================================
+// STATIC UPLOAD FOLDER
+// =================================
+
+const uploadPath = path.join(__dirname, "uploads");
+
+app.use("/uploads", express.static(uploadPath));
+
+// =================================
+// API ROUTES
+// =================================
+
 app.use("/api/wholesaler", wholesalerRoutes);
+
 app.use("/api/products", productRoutes);
+
 app.use("/api/retailers", retailerRoutes);
+
 app.use("/api/orders", orderRoutes);
+
 app.use("/api/drivers", driverRoutes);
+
 app.use("/api/payments", paymentRoutes);
 
-// Test
+// =================================
+// HOME ROUTE
+// =================================
+
 app.get("/", (req, res) => {
 
-    res.send(" B2B Wala Backend Running");
+    res.send("B2B Wala Backend Running Successfully");
 
 });
 
-// Server
+// =================================
+// HEALTH CHECK
+// =================================
+
+app.get("/api/health", (req, res) => {
+
+    res.status(200).json({
+        success: true,
+        message: "B2B Wala API is running"
+    });
+
+});
+
+// =================================
+// SERVER START
+// =================================
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+async function startServer() {
 
-    console.log(` Server running on port ${PORT}`);
+    try {
 
-});
+        await connectDB();
+
+        app.listen(PORT, () => {
+
+            console.log(`B2B Wala server running on port ${PORT}`);
+
+        });
+
+    } catch (error) {
+
+        console.error("SERVER START ERROR:", error);
+
+        process.exit(1);
+
+    }
+
+}
+
+startServer();

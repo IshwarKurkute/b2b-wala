@@ -1,71 +1,121 @@
-console.log("Products JS Loaded");
 
-// =============================
-// Elements
-// =============================
+console.log("B2B Wala Products JS Loaded");
+
+const API = "https://b2b-wala.onrender.com";
 
 const tableBody = document.getElementById("productTable");
-
 const modal = document.getElementById("productModal");
 const addBtn = document.getElementById("addProductBtn");
 const closeBtn = document.querySelector(".close");
-
 const productForm = document.getElementById("productForm");
 
-// =============================
-// Load Products
-// =============================
+// =================================
+// LOAD PRODUCTS
+// =================================
 
 async function loadProducts() {
 
     try {
 
-        const response = await fetch("https://b2b-wala.onrender.com/api/products");
-
-        const data = await response.json();
-
-        tableBody.innerHTML = "";
-
-        data.products.forEach(product => {
-
-            tableBody.innerHTML += `
-
+        tableBody.innerHTML = `
             <tr>
-
-                <td>
-                    <img
-                    src="https://b2b-wala.onrender.com/uploads/${product.image}"
-                    width="60"
-                    height="60">
-                </td>
-
-                <td>${product.productName}</td>
-                <td>${product.category}</td>
-                <td>${product.brand}</td>
-                <td>₹${product.price}</td>
-                <td>${product.stock}</td>
-
+                <td colspan="6">Loading products...</td>
             </tr>
+        `;
 
-            `;
+        const response = await fetch(`${API}/api/products`);
+
+        let data;
+        const responseText = await response.text();
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            console.error("Non-JSON server response:", responseText);
+            throw new Error("Server returned invalid response. Check backend logs.");
+        }
+
+        console.log("PRODUCT API RESPONSE:", data);
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to fetch products");
+        }
+
+        const products = data.products || [];
+
+        console.log("PRODUCTS FOUND:", products.length);
+
+        displayProducts(products);
+
+    } catch (error) {
+
+        console.error("LOAD PRODUCTS ERROR:", error);
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" style="color:red;text-align:center;">
+                    ${error.message}
+                </td>
+            </tr>
+        `;
+
+    }
+}
+
+
+// =================================
+// DISPLAY PRODUCTS
+// =================================
+
+function displayProducts(products) {
+
+    tableBody.innerHTML = "";
+
+    if (products.length === 0) {
+
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center;">
+                    No products found.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    products.forEach(product => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            "No image",
+            product.productName,
+            product.category,
+            product.brand || "-",
+            "₹" + product.price,
+            product.stock
+        ];
+
+        values.forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value ?? "-";
+
+            row.appendChild(cell);
 
         });
 
-    }
+        tableBody.appendChild(row);
 
-    catch (err) {
-
-        console.log(err);
-
-    }
+    });
 
 }
 
-loadProducts();
 
-// =============================
-// Open Modal
-// =============================
+// =================================
+// OPEN MODAL
+// =================================
 
 addBtn.addEventListener("click", () => {
 
@@ -73,9 +123,10 @@ addBtn.addEventListener("click", () => {
 
 });
 
-// =============================
-// Close Modal
-// =============================
+
+// =================================
+// CLOSE MODAL
+// =================================
 
 closeBtn.addEventListener("click", () => {
 
@@ -83,92 +134,128 @@ closeBtn.addEventListener("click", () => {
 
 });
 
-window.addEventListener("click", (e) => {
+window.addEventListener("click", event => {
 
-    if (e.target === modal) {
-
+    if (event.target === modal) {
         modal.style.display = "none";
-
     }
 
 });
 
-// =============================
-// Add Product
-// =============================
 
-productForm.addEventListener("submit", async (e) => {
+// =================================
+// ADD PRODUCT WITHOUT IMAGE
+// =================================
 
-    e.preventDefault();
+productForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = productForm.querySelector(
+        'button[type="submit"]'
+    );
 
     try {
 
         const wholesalerId = localStorage.getItem("wholesalerId");
 
-        if (!wholesalerId) {
+        if (!wholesalerId || wholesalerId === "null") {
 
-            alert("Wholesaler Login Required");
+            alert("Please login as wholesaler first.");
 
             return;
+        }
+
+        const productData = {
+
+            wholesalerId: wholesalerId,
+
+            productName: document.getElementById("productName").value.trim(),
+
+            category: document.getElementById("category").value.trim(),
+
+            brand: document.getElementById("brand").value.trim() || "",
+
+            price: Number(document.getElementById("price").value),
+
+            stock: Number(document.getElementById("stock").value),
+
+            unit: "Piece"
+
+        };
+
+        if (
+            !productData.productName ||
+            !productData.category ||
+            !Number.isFinite(productData.price) ||
+            !Number.isFinite(productData.stock) ||
+            productData.price < 0 ||
+            productData.stock < 0
+        ) {
+
+            alert("Please enter valid product details.");
+
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        const response = await fetch(`${API}/api/products/add`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(productData)
+
+        });
+
+        let data;
+        const responseText = await response.text();
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            console.error("Non-JSON server response:", responseText);
+            throw new Error("Server returned invalid response. Check backend logs.");
+        }
+
+        console.log("ADD PRODUCT RESPONSE:", data);
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(data.message || "Product could not be added.");
 
         }
 
-        const formData = new FormData();
+        alert("Product added successfully!");
 
-        formData.append("wholesalerId", wholesalerId);
+        productForm.reset();
 
-        formData.append("image", document.getElementById("image").files[0]);
+        modal.style.display = "none";
 
-        formData.append("productName", document.getElementById("productName").value);
+        await loadProducts();
 
-        formData.append("category", document.getElementById("category").value);
+    } catch (error) {
 
-        formData.append("brand", document.getElementById("brand").value);
+        console.error("ADD PRODUCT ERROR:", error);
 
-        formData.append("price", document.getElementById("price").value);
+        alert(error.message);
 
-        formData.append("stock", document.getElementById("stock").value);
+    } finally {
 
-        formData.append("unit", "Piece");
-
-        const response = await fetch(
-            "https://b2b-wala.onrender.com/api/products/add",
-            {
-                method: "POST",
-                body: formData
-            }
-        );
-
-        const data = await response.json();
-
-        if (data.success) {
-
-            alert("✅ Product Added Successfully");
-
-            productForm.reset();
-
-            modal.style.display = "none";
-
-            loadProducts();
-
-        } else {
-
-            alert(data.message);
-
-        }
+        button.disabled = false;
+        button.textContent = "Save Product";
 
     }
-
-    catch (err) {
-
-    console.log("ERROR :", err);
-
-    if (err.response) {
-        console.log(err.response);
-    }
-
-    alert(err.message);
-
-}
 
 });
+
+
+// =================================
+// INITIAL LOAD
+// =================================
+
+loadProducts();

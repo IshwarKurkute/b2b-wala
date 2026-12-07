@@ -1,3 +1,4 @@
+
 const express = require("express");
 const router = express.Router();
 
@@ -7,21 +8,13 @@ const {
     getProductsByWholesaler
 } = require("../controllers/productController");
 
-const upload = require("../config/multer");
+// Add product without image
+router.post("/add", addProduct);
 
-// ==========================
-// Add Product
-// ==========================
-router.post("/add", upload.single("image"), addProduct);
-
-// ==========================
-// Get All Products
-// ==========================
+// Get all products
 router.get("/", getProducts);
 
-// ==========================
-// Get Products By Wholesaler
-// ==========================
+// Get products by wholesaler
 router.get("/wholesaler/:id", getProductsByWholesaler);
 
 module.exports = router;

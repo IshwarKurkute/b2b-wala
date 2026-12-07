@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema({
@@ -5,31 +6,36 @@ const productSchema = new mongoose.Schema({
     wholesalerId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "Wholesaler",
-        required: false
+        required: true
     },
 
     productName: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
 
     category: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
 
     brand: {
-        type: String
+        type: String,
+        default: ""
     },
 
     price: {
         type: Number,
-        required: true
+        required: true,
+        min: 0
     },
 
     stock: {
         type: Number,
-        required: true
+        required: true,
+        min: 0
     },
 
     unit: {
@@ -38,13 +44,18 @@ const productSchema = new mongoose.Schema({
     },
 
     description: {
-        type: String
+        type: String,
+        default: ""
     },
 
     image: {
-        type: String
+        type: String,
+        default: ""
     }
 
-}, { timestamps: true });
+}, {
+    timestamps: true,
+    collection: "products"
+});
 
 module.exports = mongoose.model("Product", productSchema);
